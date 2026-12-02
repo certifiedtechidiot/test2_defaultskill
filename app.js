@@ -1,10 +1,42 @@
 /**
- * Roshani Enterprises — Interactive Controller
- * Adhering to AI Design Skill (B7 Motion, B9 States, B11 Tagline Reveal)
- * and Hallmark Floor (Gate 27 Reduced Motion, Gate 15 Instant Focus, Gate 70 Honesty)
+ * Marble City Goa — Interactive Showroom & Slab Inquiry Controller
+ * Centralized Contact Configuration + WhatsApp Integration + Mobile Safe Reveals
  */
 
+const MARBLE_CITY_CONFIG = {
+  brandName: 'Marble City',
+  showroomAddress: 'Showroom & Slab Yard, NH-66, Porvorim, Bardez, Goa 403521',
+  phoneDisplay: '+91 98XXX XXXXX',
+  phoneTel: '+919800000000',       // Replace with your live phone number (with +91)
+  whatsappNumber: '919800000000',   // Digits only (country code + number) for wa.me links
+  email: 'info@marblecitygoa.com',
+  defaultWhatsappMessage: 'Hello Marble City Goa, I would like to inquire about imported marble and stone slabs.'
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  const buildWhatsappUrl = (message) => {
+    const encoded = encodeURIComponent(message || MARBLE_CITY_CONFIG.defaultWhatsappMessage);
+    return `https://wa.me/${MARBLE_CITY_CONFIG.whatsappNumber}?text=${encoded}`;
+  };
+
+  // Sync centralized phone, email, and WhatsApp links across header, drawer, FAB, and footer
+  document.querySelectorAll('[data-phone-link="true"]').forEach(el => {
+    el.setAttribute('href', `tel:${MARBLE_CITY_CONFIG.phoneTel}`);
+  });
+  document.querySelectorAll('[data-phone-display="true"]').forEach(el => {
+    el.textContent = MARBLE_CITY_CONFIG.phoneDisplay;
+  });
+  document.querySelectorAll('[data-email-link="true"]').forEach(el => {
+    el.setAttribute('href', `mailto:${MARBLE_CITY_CONFIG.email}`);
+  });
+  document.querySelectorAll('[data-email-display="true"]').forEach(el => {
+    el.textContent = MARBLE_CITY_CONFIG.email;
+  });
+  document.querySelectorAll('[data-whatsapp-link="true"]').forEach(el => {
+    const customMsg = el.getAttribute('data-whatsapp-text');
+    el.setAttribute('href', buildWhatsappUrl(customMsg));
+  });
+
   // 0. Prefers Reduced Motion & Lenis Momentum Scrolling
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenisInstance = null;
@@ -41,13 +73,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 1. Mobile Menu Drawer (Half-Screen with Blurred Remaining Half & Close Buttons)
+  // 1. Mobile Menu Drawer (Half-Screen with Blurred Backdrop & Single Top-Right Close Button)
   const mobileToggle = document.querySelector('.nav-mobile-toggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
   const drawerCloseTop = document.getElementById('drawerCloseTop');
-  const drawerCloseBottom = document.getElementById('drawerCloseBottom');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  const closeMenuIfOpen = () => {
+    if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      mobileDrawer.classList.remove('is-open');
+      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lenisInstance) lenisInstance.start();
+    }
+  };
 
   if (mobileToggle && mobileDrawer) {
     const toggleMenu = (isOpen) => {
@@ -72,10 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
       drawerCloseTop.addEventListener('click', () => toggleMenu(false));
     }
 
-    if (drawerCloseBottom) {
-      drawerCloseBottom.addEventListener('click', () => toggleMenu(false));
-    }
-
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => toggleMenu(false));
     });
@@ -85,8 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleMenu(false);
       }
     });
-
   }
+
   // 2. Active Section Highlighting in Floating Nav
   const sections = document.querySelectorAll('main > section[id]');
   const navLinks = document.querySelectorAll('.nav-link-item');
@@ -114,66 +151,112 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => sectionObserver.observe(section));
   }
 
-  // 3. Tagline Reveal Section (Mandatory B11: Word-by-word on Scroll)
+  // 3. Philosophy Word-by-Word Reveal (#philosophy) — Reliable on Mobile & Fast Scroll
+  const taglineBlock = document.getElementById('taglineBlock');
   const taglineWords = document.querySelectorAll('.tagline-word');
+  let taglineActivated = false;
+
+  const activateTaglineWords = () => {
+    if (taglineActivated) return;
+    taglineActivated = true;
+    taglineWords.forEach((word, index) => {
+      setTimeout(() => {
+        word.classList.add('is-active');
+      }, index * 32);
+    });
+  };
 
   if (prefersReducedMotion) {
     taglineWords.forEach(word => word.classList.add('is-active'));
-  } else if (taglineWords.length && 'IntersectionObserver' in window) {
-    const wordObserver = new IntersectionObserver((entries) => {
+  } else if (taglineBlock && taglineWords.length && 'IntersectionObserver' in window) {
+    const blockObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const word = entry.target;
-          const index = Array.from(taglineWords).indexOf(word);
-          setTimeout(() => {
-            word.classList.add('is-active');
-          }, index * 45);
-          wordObserver.unobserve(word);
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          activateTaglineWords();
+          blockObserver.unobserve(entry.target);
         }
       });
     }, {
-      rootMargin: '0px 0px -15% 0px',
-      threshold: 0.2
+      rootMargin: '0px 0px -10px 0px',
+      threshold: 0.05
     });
 
-    taglineWords.forEach(word => wordObserver.observe(word));
+    blockObserver.observe(taglineBlock);
   } else {
     taglineWords.forEach(word => word.classList.add('is-active'));
   }
 
-  // 3b. Progressive Scroll-Driven Reveal Observer
+  // 3b. Progressive Scroll-Driven Reveal Observer — Never leaves tall sections hidden on mobile
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+  const revealVisibleAndPassed = () => {
+    const viewportBottom = window.innerHeight || document.documentElement.clientHeight;
+    revealElements.forEach(el => {
+      if (!el.classList.contains('is-revealed')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= viewportBottom - 10) {
+          el.classList.add('is-revealed');
+        }
+      }
+    });
+    if (taglineBlock && !taglineActivated) {
+      const tRect = taglineBlock.getBoundingClientRect();
+      if (tRect.top <= viewportBottom - 10) {
+        activateTaglineWords();
+      }
+    }
+  };
 
   if (prefersReducedMotion) {
     revealElements.forEach(el => el.classList.add('is-revealed'));
   } else if (revealElements.length && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           entry.target.classList.add('is-revealed');
           observer.unobserve(entry.target);
         }
       });
     }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.12
+      rootMargin: '0px 0px -10px 0px',
+      threshold: 0.05
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
+
+    // Safety fallback listener during mobile momentum/fast scrolling
+    let revealTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!revealTicking) {
+        window.requestAnimationFrame(() => {
+          revealVisibleAndPassed();
+          revealTicking = false;
+        });
+        revealTicking = true;
+      }
+    }, { passive: true });
+    revealVisibleAndPassed();
   } else {
     revealElements.forEach(el => el.classList.add('is-revealed'));
   }
 
-  // 4. Consultation Dialog Modal Management
+  // 4. Consultation / Book Showroom Visit Modal Management
   const modal = document.getElementById('consultationModal');
   const openTriggers = document.querySelectorAll('.open-consultation-trigger');
   const closeBtn = document.getElementById('closeDialogBtn');
   const consultationForm = document.getElementById('consultationForm');
   let previousActiveElement = null;
 
-  const openDialog = () => {
+  const openDialog = (preselectScope) => {
     if (!modal) return;
+    closeMenuIfOpen();
     previousActiveElement = document.activeElement;
+    if (preselectScope) {
+      const scopeSelect = document.getElementById('projectScope');
+      if (scopeSelect && scopeSelect.querySelector(`option[value="${preselectScope}"]`)) {
+        scopeSelect.value = preselectScope;
+      }
+    }
     modal.classList.add('is-active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -218,44 +301,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  // 4b. Project Documentation Lightbox Modal Management
-  const projectData = {
-    'bel-air': {
-      title: 'The Bel-Air Ridge Residence',
-      valuation: '$18.4M',
-      specs: '14,200 sq ft, cantilever infinity pool, Bel-Air enclave',
-      status: 'Commissioned 2024',
-      image: 'assets/proj_center_hd.jpg',
-      alt: 'The Bel-Air Ridge Residence architectural villa exterior',
-      structure: 'Post-tensioned grade 80 concrete slab with dual-axis seismic dampeners.',
-      glazing: 'Triple-laminated acoustic low-iron glass walls with motorized thermal breaks.',
-      foundation: 'Deep-seated micropile caissons drilled 42 feet into bedrock strata.',
-      energy: 'Geothermal hydronic cooling paired with 48kW micro-inverter solar.'
+  // 4b. Stone / Collection Documentation Lightbox Modal Management
+  const collectionData = {
+    'statuario': {
+      title: 'Bookmatched Statuario Slabs',
+      valuation: 'From ₹950/sqft',
+      specs: '20mm Italian Carrara Statuario, mirror bookmatch, villa flooring & foyers',
+      status: 'In Goa Stock',
+      image: 'assets/marble_statuario.jpg',
+      alt: 'Bookmatched Italian Statuario marble slabs inside a luxury Goan villa living room',
+      structure: 'Direct Carrara, Italy select crystalline white marble blocks with bold grey-gold veining.',
+      glazing: 'Diamond mirror-honed gloss (92+ GU) or satin leather finish with precision mitered joins.',
+      foundation: '20mm architectural gauge stabilized with Italian vacuum epoxy and fiberglass mesh.',
+      energy: 'Double-height living walls, formal foyers, master suites, and grand villa staircases.'
     },
-    'malibu': {
-      title: 'The Malibu Bluffs Villa',
-      valuation: '$24.8M',
-      specs: '11,800 sq ft, marine concrete, Pacific Coast Highway',
-      status: 'Commissioned 2025',
-      image: 'assets/val_villa_hd.jpg',
-      alt: 'The Malibu Bluffs Villa coastal architecture exterior',
-      structure: 'Sulfate-resistant monolithic marine concrete engineered for coastal salt spray.',
-      glazing: 'Hurricane-rated 18mm laminated structural curtain wall with UV reflection coating.',
-      foundation: 'Engineered grade beam tieback array keyed directly into coastal bluffs.',
-      energy: 'Desalination-integrated hydronic loops and triple-redundant solar battery reserve.'
+    'onyx-travertine': {
+      title: 'Honed Travertine & Onyx Walls',
+      valuation: 'From ₹1,250/sqft',
+      specs: 'Translucent backlit honey onyx & vein-cut travertine, feature cladding',
+      status: 'In Goa Stock',
+      image: 'assets/marble_onyx_travertine.jpg',
+      alt: 'Backlit honey onyx centerpiece wall flanked by honed Roman travertine slabs',
+      structure: 'Selected Iranian golden honey onyx and Tivoli Roman travertine quarried in consecutive lots.',
+      glazing: 'Luminous backlit optical polish paired with open-pore or filled honed travertine textures.',
+      foundation: '20mm calibrated translucent slab cut for even 2700K LED diffuser illumination.',
+      energy: 'Backlit villa bar counters, double-height reception walls, spa sanctuaries, and powder rooms.'
     },
-    'aspen': {
-      title: 'The Aspen Alpine Retreat',
-      valuation: '$16.2M',
-      specs: '9,600 sq ft, thermal mass basalt, Red Mountain Aspen',
-      status: 'In Delivery 2026',
-      image: 'assets/proj_right_hd.jpg',
-      alt: 'The Aspen Alpine Retreat alpine mountain residence exterior',
-      structure: 'Heavy timber hybrid glulam framework clad in cut volcanic thermal mass basalt.',
-      glazing: 'Argon-filled quad-pane insulated glass units rated for -30°F thermal excursions.',
-      foundation: 'Frost-heave resistant raft footing with continuous radiant perimeter warmth.',
-      energy: 'High-altitude sub-zero heat exchanger network with micro-hydro auxiliary input.'
+    'granite-quartzite': {
+      title: 'Granite & Quartzite Countertops',
+      valuation: 'From ₹680/sqft',
+      specs: 'Honed Zimbabwe granite & Taj Mahal quartzite, waterfall kitchen islands',
+      status: 'Custom CNC Cut',
+      image: 'assets/marble_granite_kitchen.jpg',
+      alt: 'Monolithic honed black granite and Taj Mahal quartzite kitchen waterfall countertop',
+      structure: 'High-density Brazilian Taj Mahal quartzite, Black Zimbabwe granite, and architectural quartz.',
+      glazing: 'Mohs 7 scratch-resistant matte honed, leathered, or glossy stain-proof finishes.',
+      foundation: '20mm / 30mm CNC bridge-saw cut with mitered 45° waterfall aprons and undermount sink bowls.',
+      energy: 'Chef kitchen islands, outdoor coastal barbecue decks, bar tops, and vanity suites.'
     }
   };
 
@@ -272,12 +354,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectModalFoundation = document.getElementById('projectModalFoundation');
   const projectModalEnergy = document.getElementById('projectModalEnergy');
   const projectModalInquireBtn = document.getElementById('projectModalInquireBtn');
+  const projectModalWhatsappBtn = document.getElementById('projectModalWhatsappBtn');
   const projectViewBtns = document.querySelectorAll('.project-view-btn');
+  const footerProjectTriggers = document.querySelectorAll('.footer-project-trigger');
   let previousProjectTrigger = null;
+  let activeProjectId = 'statuario';
 
   const openProjectModal = (projectId) => {
-    if (!projectModal || !projectData[projectId]) return;
-    const data = projectData[projectId];
+    if (!projectModal || !collectionData[projectId]) return;
+    activeProjectId = projectId;
+    const data = collectionData[projectId];
 
     if (projectModalTitle) projectModalTitle.textContent = data.title;
     if (projectModalValuation) projectModalValuation.textContent = data.valuation;
@@ -291,6 +377,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (projectModalImage) {
       projectModalImage.src = data.image;
       projectModalImage.alt = data.alt || data.title;
+    }
+
+    if (projectModalWhatsappBtn) {
+      const waText = `Hello Marble City Goa, I am interested in "${data.title}" (${data.valuation}). Could you share slab availability and pricing details?`;
+      projectModalWhatsappBtn.setAttribute('href', buildWhatsappUrl(waText));
     }
 
     projectModal.classList.add('is-active');
@@ -325,14 +416,24 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       previousProjectTrigger = btn;
-      const pid = btn.dataset.projectId;
-      openProjectModal(pid);
+      openProjectModal(btn.dataset.projectId);
+    });
+  });
+
+  // Allow footer lot links to open the corresponding collection modal directly after scrolling
+  footerProjectTriggers.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const pid = link.dataset.projectId;
+      if (pid && collectionData[pid]) {
+        e.preventDefault();
+        previousProjectTrigger = link;
+        openProjectModal(pid);
+      }
     });
   });
 
   // Also make clicking project image box open documentation
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach(card => {
+  document.querySelectorAll('.project-card').forEach(card => {
     const imgBox = card.querySelector('.project-image-box');
     const pid = card.dataset.projectId;
     if (imgBox && pid) {
@@ -356,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (projectModalInquireBtn) {
     projectModalInquireBtn.addEventListener('click', () => {
       closeProjectModal();
-      openDialog();
+      openDialog(activeProjectId);
     });
   }
 
@@ -366,7 +467,79 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Accessible Consultation Form Validation (B9 & B10)
+  // 4c. Governance / Privacy / Terms Info Modal Management
+  const infoContent = {
+    provenance: {
+      title: 'Quarry Provenance & QA',
+      body: 'Every imported marble, onyx, granite, and quartzite bundle stocked at Marble City Goa includes block serial traceability, thickness calibration verification (20mm/30mm), and Italian vacuum resin-mesh stabilization for flexural strength.'
+    },
+    care: {
+      title: 'Coastal Stone Care Guide',
+      body: 'In Goa’s coastal humidity, clean natural marble and travertine with pH-neutral stone wash only: avoid vinegar, bleach, or acidic cleaners. We supply breathing fluorochemical sealers recommended every 18 to 24 months for wet bathrooms, bar counters, and pool surrounds.'
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      body: 'Contact details submitted through Marble City Goa appointment forms or WhatsApp inquiries are used strictly to share slab availability, dry-lay visuals, and site quotations. Client contact records and architectural blueprints are never shared with third-party marketers.'
+    },
+    terms: {
+      title: 'Terms of Engagement & Supply',
+      body: 'Natural stone slabs display organic mineral veining unique to each quarry block; reserved lots are held upon confirmation for up to 14 days. CNC cut-to-size orders commence only after signed dimension sheets and digital bookmatch dry-lay sign-off.'
+    }
+  };
+
+  const infoModal = document.getElementById('infoModal');
+  const infoModalTitle = document.getElementById('infoModalTitle');
+  const infoModalBody = document.getElementById('infoModalBody');
+  const closeInfoModalBtn = document.getElementById('closeInfoModalBtn');
+  const infoModalDoneBtn = document.getElementById('infoModalDoneBtn');
+  const infoTriggers = document.querySelectorAll('.footer-info-trigger');
+  let previousInfoTrigger = null;
+
+  const openInfoModal = (infoId, triggerEl) => {
+    if (!infoModal || !infoContent[infoId]) return;
+    previousInfoTrigger = triggerEl || document.activeElement;
+    if (infoModalTitle) infoModalTitle.textContent = infoContent[infoId].title;
+    if (infoModalBody) infoModalBody.textContent = infoContent[infoId].body;
+    infoModal.classList.add('is-active');
+    infoModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (lenisInstance) lenisInstance.stop();
+    if (closeInfoModalBtn) closeInfoModalBtn.focus();
+  };
+
+  const closeInfoModal = () => {
+    if (!infoModal) return;
+    infoModal.classList.remove('is-active');
+    infoModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lenisInstance) lenisInstance.start();
+    if (previousInfoTrigger && typeof previousInfoTrigger.focus === 'function') {
+      previousInfoTrigger.focus();
+    }
+  };
+
+  infoTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openInfoModal(trigger.dataset.infoId, trigger);
+    });
+  });
+
+  if (closeInfoModalBtn) closeInfoModalBtn.addEventListener('click', closeInfoModal);
+  if (infoModalDoneBtn) infoModalDoneBtn.addEventListener('click', closeInfoModal);
+
+  if (infoModal) {
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && infoModal.classList.contains('is-active')) {
+        closeInfoModal();
+      }
+    });
+  }
+
+  // 5. Accessible Consultation Form Validation
   if (consultationForm) {
     const nameInput = document.getElementById('clientName');
     const emailInput = document.getElementById('clientEmail');
@@ -378,61 +551,41 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       let isValid = true;
 
-      // Reset feedbacks
       nameFeedback.textContent = '';
       emailFeedback.textContent = '';
       notesFeedback.textContent = '';
       notesFeedback.className = 'form-feedback';
 
-      // Validate name
       if (!nameInput.value.trim()) {
-        nameFeedback.textContent = 'Please provide your name or company representative.';
+        nameFeedback.textContent = 'Please provide your name or architectural firm.';
         isValid = false;
       }
 
-      // Validate email
+      const contactVal = emailInput.value.trim();
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailInput.value.trim() || !emailPattern.test(emailInput.value.trim())) {
-        emailFeedback.textContent = 'Please enter a valid corporate or private email address.';
+      const phonePattern = /^[+\d][\d\s-]{7,}$/;
+      if (!contactVal || (!emailPattern.test(contactVal) && !phonePattern.test(contactVal))) {
+        emailFeedback.textContent = 'Please enter a valid email address or mobile number.';
         isValid = false;
       }
 
       if (isValid) {
         const submitBtn = consultationForm.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Transmitting brief...';
+        submitBtn.textContent = 'Recording request...';
 
         setTimeout(() => {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit consultation brief';
+          submitBtn.textContent = 'Request showroom appointment';
           notesFeedback.className = 'form-feedback is-success';
-          notesFeedback.textContent = 'Consultation request recorded for review by our development team.';
+          notesFeedback.textContent = 'Showroom walkthrough request logged. Our Porvorim, Goa specialist team will confirm shortly.';
           consultationForm.reset();
           setTimeout(() => {
             closeDialog();
             notesFeedback.textContent = '';
           }, 3200);
-        }, 800);
+        }, 700);
       }
     });
-  }
-
-  // 6. Dynamic Scrolled State for Navigation Bar (B7 Throttled)
-  const navPill = document.querySelector('.site-nav-pill');
-  if (navPill) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (window.scrollY > 24) {
-            navPill.classList.add('is-scrolled');
-          } else {
-            navPill.classList.remove('is-scrolled');
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
   }
 });

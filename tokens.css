@@ -1,4 +1,4 @@
-/* Hallmark · custom · theme: custom · idea: "Precision architectural construction and luxury estate development rooted in structural permanence." · vibe: "monolithic luxury, stone, bronze, architectural restraint" · paper: dark · display: grotesk-sans · accent: chromatic-bronze · posture: restrained · surface: absolute · hero: layered cantilever villa with 3D typography · nav: floating blur pill · footer: monolithic mast · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, elevated specific architectural terminology over generic luxury real estate claims */
+/* Hallmark · custom · theme: custom · idea: "Marble City Goa — luxury imported marble, granite, backlit onyx, quartzite, and precision cut-to-size stonework." · vibe: "monolithic luxury, dark architectural stone, warm bronze, quiet restraint" · paper: dark · display: grotesk-sans · accent: chromatic-bronze · posture: restrained · surface: absolute · hero: editorial perimeter HUD over coastal stone villa · nav: perimeter glass pills · footer: monolithic mast · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 
 :root {
   /* Surface and Background Palettes (Dark Luxury Architectural Stone) */
@@ -25,17 +25,17 @@
   --color-white: #FFFFFF;
   --color-white-hover: #F0F0F2;
   --color-black-solid: #0A0A0A;
-  --hud-overlay-gradient: linear-gradient(180deg, rgba(10, 12, 16, 0.45) 0%, rgba(10, 12, 16, 0.1) 45%, rgba(10, 12, 16, 0.65) 100%);
+  --hud-overlay-gradient: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
   --hud-pill-bg: rgba(255, 255, 255, 0.08);
   --hud-pill-hover: rgba(255, 255, 255, 0.20);
   --hud-pill-border: rgba(255, 255, 255, 0.28);
   --hud-border-hover: rgba(255, 255, 255, 0.45);
   --hud-social-bg: rgba(15, 18, 22, 0.35);
   --hud-social-border: rgba(255, 255, 255, 0.20);
-  --hud-card-bg: rgba(18, 20, 24, 0.38);
+  --hud-card-bg: rgba(18, 20, 24, 0.42);
   --hud-card-border: rgba(255, 255, 255, 0.22);
-  --hud-text-muted: rgba(255, 255, 255, 0.85);
-  --hud-text-faint: rgba(255, 255, 255, 0.75);
+  --hud-text-muted: rgba(255, 255, 255, 0.88);
+  --hud-text-faint: rgba(255, 255, 255, 0.78);
   --hud-shadow-btn: 0 10px 30px rgba(0, 0, 0, 0.30);
   --hud-shadow-btn-hover: 0 14px 36px rgba(0, 0, 0, 0.40);
 
@@ -68,8 +68,8 @@
   --shadow-elevation-2: 0 12px 32px rgba(0, 0, 0, 0.5);
   --shadow-elevation-3: 0 24px 64px rgba(0, 0, 0, 0.7);
   --shadow-drawer: -12px 0 32px rgba(0, 0, 0, 0.6);
-  --shadow-text-strong: 0 2px 12px rgba(0, 0, 0, 0.50);
-  --shadow-text-subtle: 0 1px 8px rgba(0, 0, 0, 0.40);
+  --shadow-text-strong: 0 2px 12px rgba(0, 0, 0, 0.55);
+  --shadow-text-subtle: 0 1px 8px rgba(0, 0, 0, 0.45);
 
   /* Typography: Approved Typeface Only (B1) */
   --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

@@ -1,4 +1,4 @@
-/* Hallmark · custom · theme: custom · idea: "Precision architectural construction and luxury estate development rooted in structural permanence." · vibe: "monolithic luxury, stone, bronze, architectural restraint" · paper: dark · display: grotesk-sans · accent: chromatic-bronze · posture: restrained · surface: absolute · hero: layered cantilever villa with 3D typography · nav: floating pill · footer: monolithic mast · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, elevated specific architectural terminology over generic luxury real estate claims */
+/* Hallmark · custom · theme: custom · idea: "Marble City Goa — luxury imported marble, granite, onyx, quartz, and precision stone installation." · vibe: "monolithic luxury, dark architectural stone, warm bronze, quiet restraint" · paper: dark · display: grotesk-sans · accent: chromatic-bronze · posture: restrained · surface: absolute · hero: editorial perimeter HUD over coastal stone villa · nav: perimeter glass pills · footer: monolithic mast · pre-emit critique: P5 H5 E5 S5 R5 V5 */
 /* Hallmark · waive 47b · one frame, real architectural project capture inside · architectural estate showcased */
 /* Hallmark · waive 29 · frosted glass HUD controls · user requested architectural perimeter HUD layout with frosted glass pill controls */
 /* Hallmark · dismissed 58 · architectural scope with technical engineering table and six inquiry cards · comprehensive construction services */
@@ -621,33 +621,29 @@ ul, ol {
   border-top: 1px solid var(--color-border-subtle);
 }
 
-.drawer-close-bottom {
+.drawer-whatsapp-btn {
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+  padding: var(--spacing-100) var(--spacing-200);
+}
+
+.drawer-call-link {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-75);
   width: 100%;
-  padding: var(--spacing-100) var(--spacing-200);
-  background-color: var(--color-bg-subtle);
+  padding: var(--spacing-75) var(--spacing-100);
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-full);
-  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
-  cursor: pointer;
-  transition: color var(--duration-interaction) ease, background-color var(--duration-interaction) ease, border-color var(--duration-interaction) ease;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-interaction) ease;
 }
 
-.drawer-close-bottom:hover {
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-card-hover);
-  border-color: var(--color-border-strong);
-}
-
-.drawer-close-bottom:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+.drawer-call-link:hover {
+  color: var(--color-text-accent);
 }
 
 /* ==========================================================================
@@ -897,12 +893,13 @@ ul, ol {
 }
 
 .hud-micro-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--hud-text-muted);
-  font-weight: 400;
+  font-weight: 500;
   text-transform: none;
   letter-spacing: normal;
   white-space: nowrap;
+  text-shadow: var(--shadow-text-subtle);
 }
 
 .hud-headline-word {
@@ -913,6 +910,7 @@ ul, ol {
   color: var(--color-white);
   text-transform: uppercase;
   font-family: var(--font-primary);
+  text-shadow: var(--shadow-text-strong);
 }
 
 .hud-headline-row-2 {
@@ -924,6 +922,7 @@ ul, ol {
   text-transform: uppercase;
   font-family: var(--font-primary);
   text-align: left;
+  text-shadow: var(--shadow-text-strong);
 }
 
 .hud-headline-row-3 {
@@ -935,14 +934,15 @@ ul, ol {
 }
 
 .hud-inline-subtext {
-  font-size: 0.68rem;
-  line-height: 1.35;
+  font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--hud-text-muted);
   font-weight: 400;
   text-transform: none;
-  max-width: 190px;
+  max-width: 220px;
   text-align: left;
   font-family: var(--font-primary);
+  text-shadow: var(--shadow-text-subtle);
 }
 
 /* Upper-Right Micro-Copy */
@@ -1124,9 +1124,9 @@ ul, ol {
   /* Progressive Scroll-Driven Reveal System */
   .js-enabled .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
     transition-property: opacity, transform;
-    transition-duration: var(--duration-reveal);
+    transition-duration: var(--duration-reveal-fast);
     transition-timing-function: var(--ease-out-expo);
     transition-delay: calc(var(--stagger, 0) * var(--duration-stagger));
     will-change: opacity, transform;
@@ -1157,7 +1157,7 @@ ul, ol {
 
 .tagline-word {
   display: inline-block;
-  opacity: 0.28;
+  opacity: 0.45;
   color: var(--color-text-primary);
   transition: opacity var(--duration-layout) var(--ease-base);
 }
@@ -1307,8 +1307,10 @@ ul, ol {
 
 .project-meta-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-75);
   margin-bottom: var(--spacing-50);
 }
 
@@ -1318,8 +1320,10 @@ ul, ol {
 
 .project-valuation {
   color: var(--color-text-accent);
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .project-specs {
@@ -1535,6 +1539,15 @@ ul, ol {
   margin-bottom: var(--spacing-400);
 }
 
+.briefing-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  width: 100%;
+}
+
 /* ==========================================================================
    10. Monolithic Mast Footer (B10 Ship Requirements)
    ========================================================================== */
@@ -1578,6 +1591,22 @@ ul, ol {
   gap: var(--spacing-100);
 }
 
+.footer-address {
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.footer-contact-link {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--duration-interaction) var(--ease-base);
+}
+
+.footer-contact-link:hover {
+  color: var(--color-text-accent);
+}
+
 .footer-link {
   color: var(--color-text-muted);
   font-size: 14px;
@@ -1585,8 +1614,23 @@ ul, ol {
   transition: color var(--duration-interaction) var(--ease-base);
 }
 
+.footer-info-trigger {
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  white-space: nowrap;
+}
+
 .footer-link:hover {
   color: var(--color-text-primary);
+}
+
+/* Mobile Floating WhatsApp Pill (Subtle Luxury Dark/Gold Styling) */
+.whatsapp-fab {
+  display: none;
 }
 
 .footer-bottom-row {
@@ -1707,6 +1751,7 @@ ul, ol {
 
 .project-modal-media {
   position: relative;
+  flex-shrink: 0;
   width: 100%;
   height: 340px;
   overflow: hidden;
@@ -1807,7 +1852,10 @@ ul, ol {
 
 .project-modal-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
   padding-top: var(--spacing-200);
   border-top: 1px solid var(--color-border-subtle);
 }
@@ -1819,14 +1867,17 @@ ul, ol {
   }
 
   .project-modal-window {
-    max-height: calc(100dvh - 36px);
-    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 32px);
+    max-height: calc(100vh - 32px);
     border-radius: var(--radius-2xl);
     margin: auto;
   }
 
   .project-modal-media {
-    height: 200px;
+    flex-shrink: 0;
+    min-height: 180px;
+    height: auto;
+    aspect-ratio: 16 / 9;
     border-top-left-radius: var(--radius-2xl);
     border-top-right-radius: var(--radius-2xl);
   }
@@ -1840,7 +1891,7 @@ ul, ol {
   }
 
   .project-modal-body {
-    padding: var(--spacing-300) var(--spacing-200) var(--spacing-200);
+    padding: var(--spacing-200) var(--spacing-200) var(--spacing-200);
     gap: var(--spacing-200);
   }
 
@@ -1848,16 +1899,16 @@ ul, ol {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-50);
-    padding-right: 52px;
+    padding-right: 48px;
   }
 
   .project-modal-title {
-    font-size: 22px;
+    font-size: 21px;
     line-height: 1.25;
   }
 
   .project-modal-valuation {
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.2;
     color: var(--color-text-accent);
   }
@@ -1869,7 +1920,7 @@ ul, ol {
 
   .project-modal-specs-grid {
     grid-template-columns: 1fr;
-    gap: var(--spacing-200);
+    gap: var(--spacing-100);
     margin-top: var(--spacing-50);
   }
 
@@ -1878,13 +1929,16 @@ ul, ol {
   }
 
   .project-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
     padding-top: var(--spacing-200);
-    padding-bottom: var(--spacing-300);
+    padding-bottom: var(--spacing-200);
   }
 
-  .project-modal-actions .btn-primary {
+  .project-modal-actions .btn-primary,
+  .project-modal-actions .btn-quiet {
     width: 100%;
-    min-height: 48px;
+    min-height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1919,7 +1973,30 @@ ul, ol {
   padding: var(--spacing-500);
   max-width: 540px;
   width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   position: relative;
+}
+
+.info-dialog-window {
+  max-width: 560px;
+}
+
+.info-modal-content {
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin-top: var(--spacing-200);
+  margin-bottom: var(--spacing-300);
+}
+
+.info-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-100);
+  padding-top: var(--spacing-200);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .dialog-close-btn {
@@ -2094,10 +2171,63 @@ ul, ol {
     width: 100%;
     padding-top: var(--spacing-200);
   }
+  .hud-headline-word,
+  .hud-headline-row-2 {
+    font-size: clamp(1.5rem, 6.8vw, 2.2rem);
+  }
+  .hud-glass-card {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
   .hud-discover-btn {
     width: 100%;
     justify-content: space-between;
     max-width: 320px;
+  }
+  .briefing-banner {
+    padding: var(--spacing-500) var(--spacing-200);
+  }
+  .briefing-actions-row .btn-primary,
+  .briefing-actions-row .btn-quiet {
+    width: 100%;
+  }
+  .consultation-dialog {
+    padding: var(--spacing-200);
+  }
+  .dialog-window {
+    padding: var(--spacing-300);
+  }
+  .info-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .info-modal-footer .btn-primary,
+  .info-modal-footer .btn-quiet {
+    width: 100%;
+  }
+  .whatsapp-fab {
+    position: fixed;
+    right: var(--spacing-200);
+    bottom: var(--spacing-200);
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-75);
+    padding: var(--spacing-100) var(--spacing-200);
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-accent);
+    border: 1px solid var(--color-border-accent);
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform var(--duration-interaction) var(--ease-base), background-color var(--duration-interaction) ease, color var(--duration-interaction) ease;
+  }
+  .whatsapp-fab:hover,
+  .whatsapp-fab:active {
+    background-color: var(--color-bg-accent);
+    color: var(--color-text-dark);
+    transform: translateY(-2px);
   }
   .capabilities-grid,
   .methodology-row,
